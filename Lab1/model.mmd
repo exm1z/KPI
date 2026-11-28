@@ -5,7 +5,7 @@ erDiagram
     }
     Table {
         int number
-        int capacity
+        int capacity "greater than 0"
     }
     Order {
         date date
@@ -13,11 +13,12 @@ erDiagram
     }
     Menu {
         string name
-        decimal price
+        decimal price "greater than 0"
         string category
     }
     OrderItem {
-        int quantity
+        int quantity "greater than 0"
+        decimal unitPrice "greater than 0"
     }
     Client ||--o{ Order : places
     Table ||--o{ Order : has
