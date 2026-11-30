@@ -1,0 +1,40 @@
+@startuml
+
+actor Client
+participant OrderService
+participant Table
+participant Menu
+participant Order
+participant OrderItem
+
+Client -> OrderService: submitOrder()
+activate OrderService
+
+OrderService -> Table: checkTable()
+activate Table
+Table --> OrderService: table
+deactivate Table
+
+OrderService -> OrderService: validateItems()
+
+OrderService -> Order: createOrder()
+activate Order
+Order --> OrderService: order
+deactivate Order
+
+loop Для кожної страви
+    OrderService -> Menu: getPrice()
+    activate Menu
+    Menu --> OrderService: price
+    deactivate Menu
+
+    OrderService -> OrderItem: createItem(quantity, unitPrice)
+    activate OrderItem
+    OrderItem --> OrderService: item
+    deactivate OrderItem
+end
+
+OrderService --> Client: Замовлення створено
+deactivate OrderService
+
+@enduml

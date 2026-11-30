@@ -1,0 +1,17 @@
+@startuml
+
+actor Client
+participant OrderService
+
+Client -> OrderService: submitOrder()
+activate OrderService
+
+OrderService -> OrderService: validateItems()
+
+opt Список страв порожній
+OrderService --> Client: Страви не вибрано
+end
+
+deactivate OrderService
+
+@enduml

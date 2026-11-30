@@ -1,0 +1,17 @@
+@startuml
+
+actor Client
+participant OrderService
+
+Client -> OrderService: submitOrder()
+activate OrderService
+
+OrderService -> OrderService: validateQuantity()
+
+opt Кількість менша або дорівнює нулю
+OrderService --> Client: Неправильна кількість
+end
+
+deactivate OrderService
+
+@enduml
