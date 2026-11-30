@@ -20,6 +20,6 @@ Client -- UC4
 Client -- UC5
 
 UC2 ..> UC3 : <<include>>
-UC5 ..> UC4 : <<extend>>
+UC5 ..> UC4 : <<extend>>\n[Статус замовлення — Нове]
 
 @enduml
