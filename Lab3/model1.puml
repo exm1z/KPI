@@ -7,28 +7,28 @@ participant Menu
 participant Order
 participant OrderItem
 
-Client -> OrderService: submitOrder()
+Client -> OrderService: submitOrder(client, table, items)
 activate OrderService
 
-OrderService -> Table: checkTable()
+OrderService -> Table: checkTable(table)
 activate Table
 Table --> OrderService: table
 deactivate Table
 
-OrderService -> OrderService: validateItems()
+OrderService -> OrderService: validateItems(items)
 
-OrderService -> Order: createOrder()
+OrderService -> Order: createOrder(client, table, "Нове")
 activate Order
 Order --> OrderService: order
 deactivate Order
 
 loop Для кожної страви
-    OrderService -> Menu: getPrice()
+    OrderService -> Menu: getPrice(menuItem)
     activate Menu
     Menu --> OrderService: price
     deactivate Menu
 
-    OrderService -> OrderItem: createItem(quantity, unitPrice)
+    OrderService -> OrderItem: createItem(order, menuItem, quantity, unitPrice)
     activate OrderItem
     OrderItem --> OrderService: item
     deactivate OrderItem

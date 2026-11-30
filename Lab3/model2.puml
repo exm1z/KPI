@@ -3,10 +3,10 @@
 actor Client
 participant OrderService
 
-Client -> OrderService: submitOrder()
+Client -> OrderService: submitOrder(client, table, items)
 activate OrderService
 
-OrderService -> OrderService: validateItems()
+OrderService -> OrderService: validateItems(items)
 
 opt Список страв порожній
 OrderService --> Client: Страви не вибрано
