@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+
+actor "Користувач" as User
+actor "Клієнт" as Client
+
+User <|-- Client
+
+rectangle "Система замовлень ресторану" {
+    usecase "UC1. Перегляд меню" as UC1
+    usecase "UC2. Оформлення замовлення" as UC2
+    usecase "UC3. Вибір страв" as UC3
+    usecase "UC4. Перегляд замовлення" as UC4
+    usecase "UC5. Скасування замовлення" as UC5
+}
+
+User -- UC1
+Client -- UC2
+Client -- UC4
+Client -- UC5
+
+UC2 ..> UC3 : <<include>>
+UC5 ..> UC4 : <<extend>>
+
+@enduml
