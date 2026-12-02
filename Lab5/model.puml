@@ -17,19 +17,37 @@ rectangle "Система замовлень ресторану" {
     interface IDataAccess
     interface IDatabase
 
-    UI ..> IOrderAPI
-    API -- IOrderAPI
+    UI ..> IOrderAPI : required
+    API -- IOrderAPI : provided
 
-    API ..> IOrderService
-    OrderService -- IOrderService
+    API ..> IOrderService : required
+    OrderService -- IOrderService : provided
 
-    OrderService ..> IDataAccess
-    DataAccess -- IDataAccess
+    OrderService ..> IDataAccess : required
+    DataAccess -- IDataAccess : provided
 
-    DataAccess ..> IDatabase
-    Database -- IDatabase
+    DataAccess ..> IDatabase : required
+    Database -- IDatabase : provided
+
+    note right of Database
+        Client
+        Table
+        Menu
+        Order
+        OrderItem
+    end note
+
+    note right of IOrderAPI
+        Запити та результати
+    end note
+
+    note right of IOrderService
+        Обробка замовлень
+        Перегляд меню
+        Повернення результатів
+    end note
 }
 
-Client --> UI
+Client --> UI : Взаємодія
 
 @enduml
