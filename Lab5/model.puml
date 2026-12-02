@@ -1,0 +1,53 @@
+@startuml
+
+skinparam componentStyle uml2
+
+actor "Клієнт" as Client
+
+rectangle "Система замовлень ресторану" {
+
+    component UI
+    component API
+    component OrderService
+    component "Data Access" as DataAccess
+    database Database
+
+    interface IOrderAPI
+    interface IOrderService
+    interface IDataAccess
+    interface IDatabase
+
+    UI ..> IOrderAPI : required
+    API -- IOrderAPI : provided
+
+    API ..> IOrderService : required
+    OrderService -- IOrderService : provided
+
+    OrderService ..> IDataAccess : required
+    DataAccess -- IDataAccess : provided
+
+    DataAccess ..> IDatabase : required
+    Database -- IDatabase : provided
+
+    note right of Database
+        Client
+        Table
+        Menu
+        Order
+        OrderItem
+    end note
+
+    note right of IOrderAPI
+        Запити та результати
+    end note
+
+    note right of IOrderService
+        Обробка замовлень
+        Перегляд меню
+        Повернення результатів
+    end note
+}
+
+Client --> UI : Взаємодія
+
+@enduml
