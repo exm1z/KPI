@@ -1,0 +1,35 @@
+@startuml
+
+skinparam componentStyle uml2
+
+actor "Клієнт" as Client
+
+rectangle "Система замовлень ресторану" {
+
+    component UI
+    component API
+    component OrderService
+    component "Data Access" as DataAccess
+    database Database
+
+    interface IOrderAPI
+    interface IOrderService
+    interface IDataAccess
+    interface IDatabase
+
+    UI ..> IOrderAPI
+    API -- IOrderAPI
+
+    API ..> IOrderService
+    OrderService -- IOrderService
+
+    OrderService ..> IDataAccess
+    DataAccess -- IDataAccess
+
+    DataAccess ..> IDatabase
+    Database -- IDatabase
+}
+
+Client --> UI
+
+@enduml
